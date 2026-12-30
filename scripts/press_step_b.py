@@ -170,9 +170,21 @@ def composite_on_white(cutout_path: Path, out_white: Path, size: int = 512):
     bg.save(out_white, format="PNG")
 
 
+def find_sd_cli() -> Path:
+    direct = SD_DIR / "sd-cli"
+    if direct.exists():
+        return direct
+    found = list(SD_DIR.rglob("sd-cli"))
+    if found:
+        return found[0]
+    raise FileNotFoundError(f"sd-cli not found under {SD_DIR}. Run ./setup.sh first.")
+
+
 def run_sd_cli(ref_white: Path, prompt: str, out_raw: Path, size: int = 512, steps: int = 4, seed: int = 7):
+    sd_bin = find_sd_cli()
+    lib_dir = str(sd_bin.parent)
     cmd = [
-        str(SD_DIR / "sd-cli"),
+        str(sd_bin),
         "--diffusion-model", str(DIFFUSION_MODEL),
         "--vae", str(VAE_MODEL),
         "--llm", str(LLM_MODEL),
@@ -187,7 +199,8 @@ def run_sd_cli(ref_white: Path, prompt: str, out_raw: Path, size: int = 512, ste
         "-o", str(out_raw),
     ]
     env = os.environ.copy()
-    env["LD_LIBRARY_PATH"] = f"{SD_DIR}:{env.get('LD_LIBRARY_PATH', '')}"
+    env["LD_LIBRARY_PATH"] = f"{lib_dir}:{env.get('LD_LIBRARY_PATH', '')}"
+    env["DYLD_LIBRARY_PATH"] = f"{lib_dir}:{env.get('DYLD_LIBRARY_PATH', '')}"
     # Avoid Intel Mesa ANV KHR_coopmat hang and boost speed 2.7x on Arrow Lake UMA
     env["GGML_VK_DISABLE_COOPMAT"] = "1"
     env["GGML_VK_DISABLE_COOPMAT2"] = "1"

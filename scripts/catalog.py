@@ -100,6 +100,7 @@ def start_vlm_server(port: int) -> subprocess.Popen:
     env = os.environ.copy()
     lib_dir = str(server_bin.parent)
     env["LD_LIBRARY_PATH"] = f"{lib_dir}:{env.get('LD_LIBRARY_PATH', '')}"
+    env["DYLD_LIBRARY_PATH"] = f"{lib_dir}:{env.get('DYLD_LIBRARY_PATH', '')}"
     env["GGML_VK_DISABLE_COOPMAT"] = "1"
     env["GGML_VK_DISABLE_COOPMAT2"] = "1"
 

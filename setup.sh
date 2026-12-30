@@ -87,7 +87,7 @@ if [ -z "$NODE_BIN" ]; then
     NODE_DIST="node-${NODE_VER}-linux-x64"
   fi
   curl -fsSL "https://nodejs.org/dist/${NODE_VER}/${NODE_DIST}.tar.xz" -o "$ROOT/.tools/node.tar.xz"
-  tar -xJf "$ROOT/.tools/node.tar.xz" -C "$ROOT/.tools"
+  tar -xf "$ROOT/.tools/node.tar.xz" -C "$ROOT/.tools"
   mv "$ROOT/.tools/${NODE_DIST}" "$ROOT/.tools/node"
   rm -f "$ROOT/.tools/node.tar.xz"
   export PATH="$ROOT/.tools/node/bin:$PATH"
@@ -134,9 +134,13 @@ PY
   if [[ "$LLAMA_URL" == *.zip ]]; then
     unzip -qo "$ARCHIVE" -d "$ROOT/.tools/llama-cpp"
   else
-    tar -xzf "$ARCHIVE" -C "$ROOT/.tools/llama-cpp"
+    tar -xf "$ARCHIVE" -C "$ROOT/.tools/llama-cpp"
   fi
   rm -f "$ARCHIVE"
+  find "$ROOT/.tools/llama-cpp" -name "llama-server" -type f -exec chmod +x {} + 2>/dev/null || true
+  if [ "$OS" = "Darwin" ]; then
+    xattr -dr com.apple.quarantine "$ROOT/.tools/llama-cpp" 2>/dev/null || true
+  fi
 fi
 
 VLM_MODEL="$HF_HOME/vlm/Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf"
@@ -152,7 +156,8 @@ fi
 
 # --- 5. Download stable-diffusion.cpp + FLUX.2-klein-4B (Stage 2 Step B steam-pressing) ---
 if [ "$SKIP_IRON" -eq 0 ]; then
-  if [ ! -x "$ROOT/.tools/sd-cpp/sd-cli" ]; then
+  SD_BIN="$(find "$ROOT/.tools/sd-cpp" -name sd-cli -type f 2>/dev/null | head -n 1 || true)"
+  if [ -z "$SD_BIN" ]; then
     echo "[5/6] Downloading prebuilt stable-diffusion.cpp binary for $OS $ARCH..."
     mkdir -p "$ROOT/.tools/sd-cpp"
     SD_URL="$("$PYTHON" - "$OS" "$ARCH" << 'PY'
@@ -187,7 +192,10 @@ PY
     curl -fL --retry 3 "$SD_URL" -o "$ROOT/.tools/sd-cpp/sd.zip"
     unzip -qo "$ROOT/.tools/sd-cpp/sd.zip" -d "$ROOT/.tools/sd-cpp"
     rm -f "$ROOT/.tools/sd-cpp/sd.zip"
-    chmod +x "$ROOT/.tools/sd-cpp/sd-cli" 2>/dev/null || true
+    find "$ROOT/.tools/sd-cpp" -name "sd-cli" -type f -exec chmod +x {} + 2>/dev/null || true
+    if [ "$OS" = "Darwin" ]; then
+      xattr -dr com.apple.quarantine "$ROOT/.tools/sd-cpp" 2>/dev/null || true
+    fi
   fi
 
   FLUX_DIFF="$HF_HOME/flux2/flux-2-klein-4b-Q4_0.gguf"
@@ -212,11 +220,11 @@ fi
 # --- 6. Run end-to-end wardrobe pipeline on photos/ ---
 if [ "$TOOLS_ONLY" -eq 0 ]; then
   echo "[6/6] Running closet pipeline on photos/..."
-  PIPE_ARGS=()
   if [ "$SKIP_IRON" -eq 1 ]; then
-    PIPE_ARGS+=(--skip-iron)
+    "$PYTHON" "$ROOT/scripts/pipeline.py" --skip-iron
+  else
+    "$PYTHON" "$ROOT/scripts/pipeline.py"
   fi
-  "$PYTHON" "$ROOT/scripts/pipeline.py" "${PIPE_ARGS[@]}"
 else
   echo "[6/6] Skipping pipeline (--tools-only)."
 fi

@@ -56,7 +56,7 @@ chmod +x setup.sh start.sh
 ---
 
 ## Requirements
-- **OS**: Linux (x86_64 with Vulkan or NVIDIA CUDA, or CPU) or macOS (Apple Silicon).
+- **OS**: Linux (`x86_64` with Vulkan, NVIDIA CUDA, or CPU) or macOS (**Apple Silicon** M1/M2/M3/M4 with Metal GPU acceleration). Older Intel Macs are not covered by prebuilt `llama.cpp` / `sd.cpp` binaries.
 - **Disk space**: ~8 GB free for full setup with FLUX.2 ironing (~3.5 GB with `--skip-iron`).
 - **RAM**: 16 GB+ recommended for full setup with FLUX.2 ironing (8 GB+ with `--skip-iron`).
 - **Tests**: Run `npm test` to verify the shared outfit scoring, rotation, taste learning, and classification rules.

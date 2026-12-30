@@ -91,9 +91,9 @@ def main():
     if args.skip_iron:
         print("\n=== Stage 2B: Skipped (--skip-iron). Using clean cutouts. ===", flush=True)
     else:
-        sd_cli = ROOT / ".tools" / "sd-cpp" / "sd-cli"
+        sd_bins = list((ROOT / ".tools" / "sd-cpp").rglob("sd-cli")) if (ROOT / ".tools" / "sd-cpp").exists() else []
         model_ok = (ROOT / ".cache" / "huggingface" / "flux2" / "flux-2-klein-4b-Q4_0.gguf").exists()
-        if sd_cli.exists() and model_ok:
+        if sd_bins and model_ok:
             print("\n=== Stage 2B: Steam-pressing garments with FLUX.2-klein-4B ===", flush=True)
             run_step([
                 str(PYTHON), str(ROOT / "scripts" / "press_step_b.py"),

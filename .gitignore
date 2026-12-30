@@ -1,0 +1,28 @@
+# Personal photos, cutouts, thumbnails, and closet data (NEVER commit personal files!)
+photos/*
+!photos/.gitkeep
+public/pictures/*
+!public/pictures/.gitkeep
+public/pictures_cutout/*
+!public/pictures_cutout/.gitkeep
+public/thumbs/*
+!public/thumbs/.gitkeep
+data/*
+!data/.gitkeep
+scripts/cutout_manifest.json
+
+# Local tools, caches, Python venv, Node modules, and build output
+.cache/
+.tools/
+.venv/
+node_modules/
+dist/
+backups/
+
+# Personal notes & OS / Python bytecode files
+PLAN.md
+PROGRESS.md
+__pycache__/
+*.pyc
+.DS_Store
+*.log

@@ -7,7 +7,7 @@ Everything installs inside this folder and your original photos in `photos/` are
 
 ## Quickstart
 
-1. Clone the repo and drop photos of your clothes into `photos/` (one piece per photo, laid flat on a plain surface):
+1. Clone the repo and drop photos of your clothes into `photos/` (one piece per photo):
 
 ```bash
 git clone https://github.com/1tsryd3r/wardrobe.git

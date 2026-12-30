@@ -38,11 +38,11 @@ def main():
     ] if photos_dir.exists() else []
 
     if not photos:
-        print("No photos found in photos/. Add your clothing photos to photos/ and re-run ./setup.sh.")
+        print("No photos found in photos/. Add your clothes photos there and run ./setup.sh again.")
         return
 
-    # 1. Stage 1: Catalog any uncataloged unique photos
-    print("\n=== Stage 1: Cataloging photos with local Vision model ===", flush=True)
+    # 1. Catalog any new photos
+    print("Cataloging photos...", flush=True)
     run_step([str(PYTHON), str(ROOT / "scripts" / "catalog.py")])
 
     closet_path = ROOT / "data" / "closet.json"
@@ -60,7 +60,7 @@ def main():
     need_cutout = [m["id"] for m in manifest if not (cutout_dir / f"{m['id']}.png").exists()]
 
     if need_cutout:
-        print(f"\n=== Stage 2A: Cutting out {len(need_cutout)} garment(s) with rembg ===", flush=True)
+        print(f"Cutting out {len(need_cutout)} item(s)...", flush=True)
         run_step([
             str(PYTHON), str(ROOT / "scripts" / "cutout.py"),
             "--manifest", str(manifest_path),
@@ -85,33 +85,30 @@ def main():
             if changed:
                 closet_path.write_text(json.dumps(closet, indent=2) + "\n")
     else:
-        print("\n=== Stage 2A: All cutouts already exist ===", flush=True)
+        print("Cutouts up to date.", flush=True)
 
-    # 3. Stage 2B: Steam-press with FLUX.2-klein-4B (unless --skip-iron)
+    # 3. Iron with FLUX.2 (unless --skip-iron)
     if args.skip_iron:
-        print("\n=== Stage 2B: Skipped (--skip-iron). Using clean cutouts. ===", flush=True)
+        print("Skipping ironing (--skip-iron).", flush=True)
     else:
         sd_bins = list((ROOT / ".tools" / "sd-cpp").rglob("sd-cli")) if (ROOT / ".tools" / "sd-cpp").exists() else []
         model_ok = (ROOT / ".cache" / "huggingface" / "flux2" / "flux-2-klein-4b-Q4_0.gguf").exists()
         if sd_bins and model_ok:
-            print("\n=== Stage 2B: Steam-pressing garments with FLUX.2-klein-4B ===", flush=True)
+            print("Ironing photos with FLUX.2...", flush=True)
             run_step([
                 str(PYTHON), str(ROOT / "scripts" / "press_step_b.py"),
                 "--size", str(args.size),
                 "--skip-existing",
             ])
         else:
-            print("\n=== Stage 2B: FLUX.2 tools/weights not installed; using clean cutouts. ===", flush=True)
+            print("FLUX.2 not installed; keeping cutouts.", flush=True)
 
-    # Ensure data/ratings.json and data/weather.json exist cleanly
     ratings_path = ROOT / "data" / "ratings.json"
     if not ratings_path.exists():
         ratings_path.write_text("[]\n")
     weather_path = ROOT / "data" / "weather.json"
     if not weather_path.exists():
         weather_path.write_text("{}\n")
-
-    print("\nPipeline complete! Run ./start.sh to launch Wardrobe on your home network.", flush=True)
 
 
 if __name__ == "__main__":

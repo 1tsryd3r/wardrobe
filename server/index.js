@@ -183,5 +183,5 @@ const server = http.createServer(async (req, res) => {
 const HOST = process.env.HOST || '0.0.0.0';
 
 server.listen(PORT, HOST, () => {
-  console.log(`Wardrobe server running at http://localhost:${PORT} (${IS_PROD ? 'prod' : 'api'})`);
+  console.log(`Listening on http://localhost:${PORT}`);
 });

@@ -1,4 +1,4 @@
-# My Closet — Developer & Agent Guide
+# Wardrobe — Developer & Agent Guide
 
 This repository builds a local-only wardrobe website from a folder of clothing photos (`photos/`).
 

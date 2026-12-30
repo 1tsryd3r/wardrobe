@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# My Closet — Start the local wardrobe server on your home Wi-Fi network.
+# Wardrobe — Start the local wardrobe server on your home Wi-Fi network.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
@@ -40,7 +40,7 @@ else
 fi
 
 echo "=========================================="
-echo "  My Closet is running!"
+echo "  Wardrobe is running!"
 echo "  This computer : ${URL}"
 if [ -n "${LAN_IP:-}" ]; then
   echo "  Phone (Wi-Fi) : http://${LAN_IP}:${PORT}"

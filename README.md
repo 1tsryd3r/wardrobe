@@ -1,4 +1,4 @@
-# My Closet
+# Wardrobe
 
 A private, 100% local wardrobe website that turns raw photos of your clothes into steam-pressed store-style flat-lays and builds daily weather-aware outfits from your real closet — accessible from both your computer and your phone over your home Wi-Fi.
 
@@ -12,8 +12,8 @@ A private, 100% local wardrobe website that turns raw photos of your clothes int
 
 ### 1. Clone and add your photos
 ```bash
-git clone <your-repo-url> my-closet
-cd my-closet
+git clone <your-repo-url> wardrobe
+cd wardrobe
 ```
 Drop your clothing photos (one garment per photo, laid flat on a plain floor or bed, `.jpg`/`.png`/`.webp`) into the empty `photos/` folder.
 

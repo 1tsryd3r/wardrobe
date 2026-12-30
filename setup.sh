@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# My Closet — One-command local setup & closet builder.
+# Wardrobe — One-command local setup & closet builder.
 # Installs all tools, Python, Node, and free local AI weights INSIDE this folder,
 # catalogs & cuts out everything in photos/, irons them with FLUX.2-klein-4B, and builds the site.
 #
@@ -38,7 +38,7 @@ mkdir -p "$ROOT/.tools/bin" "$UV_CACHE_DIR" "$UV_PYTHON_INSTALL_DIR" \
 
 OS="$(uname -s)"
 ARCH="$(uname -m)"
-echo "=== My Closet Setup ($OS $ARCH) ==="
+echo "=== Wardrobe Setup ($OS $ARCH) ==="
 
 # --- 1. Ensure uv is available (installed locally in .tools/bin if missing) ---
 if command -v uv >/dev/null 2>&1; then
@@ -105,7 +105,7 @@ if [ -z "$LLAMA_SERVER" ]; then
   LLAMA_URL="$("$PYTHON" - "$OS" "$ARCH" << 'PY'
 import json, shutil, sys, urllib.request
 os_name, arch = sys.argv[1], sys.argv[2]
-req = urllib.request.Request("https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10", headers={"User-Agent": "my-closet"})
+req = urllib.request.Request("https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10", headers={"User-Agent": "wardrobe"})
 releases = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
 has_vk = bool(shutil.which("vulkaninfo"))
 for r in releases:
@@ -158,7 +158,7 @@ if [ "$SKIP_IRON" -eq 0 ]; then
     SD_URL="$("$PYTHON" - "$OS" "$ARCH" << 'PY'
 import json, shutil, sys, urllib.request
 os_name, arch = sys.argv[1], sys.argv[2]
-req = urllib.request.Request("https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest", headers={"User-Agent": "my-closet"})
+req = urllib.request.Request("https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest", headers={"User-Agent": "wardrobe"})
 r = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
 assets = r.get("assets", [])
 has_cuda = bool(shutil.which("nvidia-smi"))
@@ -222,4 +222,4 @@ else
 fi
 
 echo ""
-echo "Setup complete! Run ./start.sh whenever you want to use My Closet."
+echo "Setup complete! Run ./start.sh whenever you want to use Wardrobe."

@@ -111,7 +111,7 @@ def main():
     if not weather_path.exists():
         weather_path.write_text("{}\n")
 
-    print("\nPipeline complete! Run ./start.sh to launch My Closet on your home network.", flush=True)
+    print("\nPipeline complete! Run ./start.sh to launch Wardrobe on your home network.", flush=True)
 
 
 if __name__ == "__main__":

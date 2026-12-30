@@ -196,7 +196,7 @@ def run_sd_cli(ref_white: Path, prompt: str, out_raw: Path, size: int = 512, ste
 
 def run_sd_server_edit(server_url: str, ref_white: Path, prompt: str, out_raw: Path, size: int = 1024, steps: int = 4, seed: int = 7):
     """Send multipart/form-data edit request to running sd-server (/v1/images/edits)."""
-    boundary = "----MyClosetBoundary7MA4YWxkTrZu0gW"
+    boundary = "----WardrobeBoundary7MA4YWxkTrZu0gW"
     parts = []
 
     def add_field(name: str, val: str):
